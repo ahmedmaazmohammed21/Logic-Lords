@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: logiclords
+    env: docker
+    plan: free
+    docker:
+      dockerfilePath: backend/Dockerfile
+    buildCommand: ""
+    startCommand: ""
+
+# Notes:
+# - This configuration deploys a single Docker web service named `logiclords`.
+# - The Dockerfile copies the entire repository into the image so the FastAPI
+#   app can serve the `frontend` static files directly. Set `DATABASE_URL` and
+#   `JWT_SECRET` in Render's Environment settings before deploying.
